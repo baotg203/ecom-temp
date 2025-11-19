@@ -1,0 +1,32 @@
+version: '3.9'
+
+services:
+  app:
+    container_name: ecommerce_app_dev
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    volumes:
+      - .:/app                  # Mount your project folder
+      - /app/node_modules       # Preserve container's node_modules
+      - ./.env.local:/app/.env         # Mount your local .env
+    environment:
+      - NODE_ENV=development
+    depends_on:
+      - mongodb
+
+  mongodb:
+    image: mongo:6
+    container_name: ecommerce_mongo_dev
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: password
+    volumes:
+      - mongo_data:/data/db
+
+volumes:
+  mongo_data:
